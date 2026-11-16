@@ -1,4 +1,4 @@
-# `simglm`: Tidy simulation and power analyses
+# `simglm`: Tidy simulation and power analyses <img src="man/figures/logo.png" align="right" width="120" alt="simglm hex logo with regression curves and simulated points" />
 
 [![R build status](https://github.com/lebebr01/simglm/workflows/R-CMD-check/badge.svg)](https://github.com/lebebr01/simglm/actions?workflow=R-CMD-check)
 [![AppVeyor build status](https://ci.appveyor.com/api/projects/status/github/lebebr01/simglm?branch=main&svg=true)](https://ci.appveyor.com/project/lebebr01/simglm)
@@ -58,6 +58,18 @@ Currently supports the following features:
 * Include other distributions for covariate simulation.
 * Continuous, Logistic (dichotomous), Poisson (count), ordinal (rating scale) outcome variables.
 * Cross classified simulation and power
+
+## Alternative power framework
+
+<a href="https://simglm.brandonlebeau.org/articles/alternative_power.html"><img src="man/figures/simglm-hex-alternative-power.png" align="right" width="120" alt="Alternative power hex logo showing simulated estimates beyond an effect threshold" /></a>
+
+The alternative power framework estimates the proportion of simulated coefficient
+estimates that meet a chosen effect threshold. Set thresholds for each model term
+and use `compute_statistics(..., alternative_power = TRUE)` to summarize results
+across replications. See the [alternative power guide](https://simglm.brandonlebeau.org/articles/alternative_power.html)
+for a worked example and guidance on interpreting the results.
+
+<br clear="all" />
 
 ## Bugs/Feature Requests
 

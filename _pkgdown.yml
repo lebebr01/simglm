@@ -1,6 +1,17 @@
 destination: docs
 url: https://simglm.brandonlebeau.org/
 
+articles:
+  - title: Simulation
+    contents:
+      - tidy_simulation
+      - simulation_arguments
+      - spline_simulation
+      - Propensity
+  - title: Power analysis
+    contents:
+      - alternative_power
+
 authors:
   Brandon LeBeau:
     href: https://brandonlebeau.org

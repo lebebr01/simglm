@@ -11,3 +11,5 @@ README.Rmd
 ^cran-comments\.md$
 ^\.github$
 ^_pkgdown\.yml$
+^pkgdown$
+^man/figures/.*-prompt\.txt$

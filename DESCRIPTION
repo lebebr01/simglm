@@ -43,5 +43,5 @@ Encoding: UTF-8
 RoxygenNote: 7.3.3
 Author: Brandon LeBeau [aut, cre]
 Maintainer: Brandon LeBeau <lebebr01+simglm@gmail.com>
-URL: https://github.com/lebebr01/simglm
+URL: https://simglm.brandonlebeau.org/, https://github.com/lebebr01/simglm
 BugReports: https://github.com/lebebr01/simglm/issues

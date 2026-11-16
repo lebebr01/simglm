@@ -1,0 +1,11 @@
+Generated with the built-in image_gen tool.
+
+Use case: logo-brand
+Asset type: finished hex sticker logo for the R package simglm.
+Primary request: Design one polished, distinctive, professional hex logo for simglm, an R package for simulating generalized linear and multilevel mixed models and statistical power analyses.
+Composition: one regular point-up hexagon with vertical left/right sides, centered, generous transparent margin outside the badge. Flat vector-like artwork, precise clean edges, strong silhouette, readable at small sizes.
+Inside the hexagon: an elegant compact statistical motif in the upper two thirds: a family of three smooth rising regression curves with subtly different slopes, a few carefully spaced simulated data dots around them, suggesting repeated simulations and variation across groups. Curves and dots should form a coherent bold emblem, not a busy detailed chart. No axes, tick marks, numbers, equations, or extra symbols.
+Text (verbatim): "simglm" in lowercase, spelled s i m g l m, large bold clean rounded sans serif across the lower third, centered with ample padding from hex edges.
+Color direction: restrained scientific visual identity, dark ink navy badge field, luminous teal curves, warm ivory lettering and a small restrained warm accent on some data points. Crisp thin teal inner border and substantial dark outer rim.
+Style: sophisticated contemporary R ecosystem hex sticker. Solid flat colors, balanced negative space, intentional geometry. No gradients, no shadows, no 3D, no mockup, no photographic texture, no watermark, no other text.
+Background outside hexagon: genuinely transparent.

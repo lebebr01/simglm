@@ -17,6 +17,14 @@ authors:
     href: https://brandonlebeau.org
 
 template:
-  params:
-    bootswatch: flatly
-    ganalytics: G-BX5X4NBFRH
+  bootstrap: 5
+  math-rendering: katex
+  includes:
+    in_header: |
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-BX5X4NBFRH"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-BX5X4NBFRH');
+      </script>

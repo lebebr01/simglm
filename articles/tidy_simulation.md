@@ -827,8 +827,8 @@ replicate_simulation(sim_arguments) |>
     ##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio
     ##   <chr>         <dbl> <dbl>             <dbl>              <dbl>           <dbl>
     ## 1 (Inte…      56.0    1                 7.83               7.83            1.000
-    ## 2 age         -0.0994 0.014             0.166              0.168           0.991
-    ## 3 sexfe…       0.439  0.01              3.01               2.98            1.01 
+    ## 2 age         -0.0994 0.039             0.166              0.168           0.991
+    ## 3 sexfe…       0.439  0.021             3.01               2.98            1.01 
     ## # ℹ 1 more variable: replications <dbl>
 
 ## Nested Designs

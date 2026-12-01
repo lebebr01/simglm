@@ -406,6 +406,52 @@ dplyr::count(balanced_data, treat) # equal number of control and treatment obser
     ## 2 Treatment B 11
     ## 3     Control 11
 
+#### Randomize treatments within blocks
+
+Use `balance_by` with `force_equal = TRUE` to assign equal numbers of
+units to each treatment separately within a grouping variable from the
+formula. In this field trial, three fields contain 6, 9, and 12 plots.
+Within each field, the plots are randomly assigned to a control or one
+of two fertilizer blends. Each treatment gets two plots in the first
+field, three in the second, and four in the third.
+
+``` r
+
+set.seed(1)
+
+sim_arguments <- list(
+  formula = yield ~ fertilizer + (1 | field),
+  fixed = list(fertilizer = list(
+    var_type = 'factor',
+    levels = c('Control', 'Blend A', 'Blend B'),
+    force_equal = TRUE,
+    balance_by = 'field'
+  )),
+  reg_weights = c(40, 4, 7),
+  randomeffect = list(field_shift = list(variance = 5^2, var_level = 2)),
+  error = list(variance = 3^2, dist = 'rnorm'),
+  sample_size = list(level1 = c(6, 9, 12), level2 = 3)
+)
+
+blocked_data <- simglm(sim_arguments)
+with(blocked_data, table(field, fertilizer))
+```
+
+    ##      fertilizer
+    ## field Control Blend A Blend B
+    ##     1       2       2       2
+    ##     2       3       3       3
+    ##     3       4       4       4
+
+The default `var_level = 1` assigns treatments to individual
+observations. With repeated measurements per plot, use a three-level
+formula with `(1 | plot) + (1 | field)` and set `var_level = 2` for
+`fertilizer`. Each plot then receives a single treatment for all its
+measurements. Every block must contain a number of assignment units
+divisible by the number of treatment levels. The blocked assignment uses
+equal counts regardless of `prob` and requires the default
+`replace = TRUE`.
+
 ### Knot Variables
 
 Knot variables are defined as those that are a prominent point based on
@@ -455,12 +501,12 @@ simulate_fixed(data = NULL, sim_args = sim_args) |>
 ```
 
     ##   X.Intercept. age age_knot level1_id
-    ## 1            1  56        1         1
-    ## 2            1  30        0         2
-    ## 3            1  48        0         3
-    ## 4            1  38        0         4
-    ## 5            1  53        1         5
-    ## 6            1  60        1         6
+    ## 1            1  54        1         1
+    ## 2            1  45        0         2
+    ## 3            1  54        1         3
+    ## 4            1  52        1         4
+    ## 5            1  43        0         5
+    ## 6            1  49        0         6
 
 As specified, this term would represent a change in the intercept for
 those that are larger than the knot location, above this was specified
@@ -489,12 +535,12 @@ simulate_fixed(data = NULL, sim_args = sim_args) |>
 ```
 
     ##   X.Intercept. age age_knot age.age_knot level1_id
-    ## 1            1  30        0            0         1
-    ## 2            1  38        0            0         2
-    ## 3            1  33        0            0         3
-    ## 4            1  42        0            0         4
-    ## 5            1  52        1           52         5
-    ## 6            1  40        0            0         6
+    ## 1            1  41        0            0         1
+    ## 2            1  32        0            0         2
+    ## 3            1  55        1           55         3
+    ## 4            1  47        0            0         4
+    ## 5            1  43        0            0         5
+    ## 6            1  42        0            0         6
 
 ## Random Error Arguments
 

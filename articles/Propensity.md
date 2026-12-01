@@ -2236,12 +2236,12 @@ replicate_simulation(sim_arguments) |>
     ## # A tibble: 6 × 7
     ##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio
     ##   <chr>         <dbl> <dbl>             <dbl>              <dbl>           <dbl>
-    ## 1 (Inte…      50.0     1              0.150              0.204             0.736
-    ## 2 age          0.0967  0.95           0.0242             0.0243            0.993
-    ## 3 motiv…       0.400   1              0.00518            0.00502           1.03 
-    ## 4 prope…      NA      NA             NA                 NA                NA    
-    ## 5 ses          0.255   1              0.0246             0.0229            1.08 
-    ## 6 trt          1.28    1              0.187              0.258             0.727
+    ## 1 (Inte…      50.0        1           0.150              0.204             0.736
+    ## 2 age          0.0967     1           0.0242             0.0243            0.993
+    ## 3 motiv…       0.400      1           0.00518            0.00502           1.03 
+    ## 4 prope…      NA         NA          NA                 NA                NA    
+    ## 5 ses          0.255      1           0.0246             0.0229            1.08 
+    ## 6 trt          1.28       1           0.187              0.258             0.727
     ## # ℹ 1 more variable: replications <dbl>
 
 ``` r
@@ -2288,10 +2288,10 @@ replicate_simulation(sim_arguments) |>
     ##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio
     ##   <chr>         <dbl> <dbl>             <dbl>              <dbl>           <dbl>
     ## 1 (Inte…       50.0   1               0.307              0.216              1.42
-    ## 2 age           0.101 0.88            0.0420             0.0252             1.66
+    ## 2 age           0.101 0.906           0.0420             0.0252             1.66
     ## 3 motiv…        0.400 1               0.00975            0.00502            1.94
     ## 4 ses           0.245 0.996           0.0544             0.0205             2.65
-    ## 5 trt           1.17  0.938           0.374              0.263              1.42
+    ## 5 trt           1.17  0.962           0.374              0.263              1.42
     ## # ℹ 1 more variable: replications <dbl>
 
 ``` r
@@ -2338,10 +2338,10 @@ replicate_simulation(sim_arguments) |>
     ##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio
     ##   <chr>         <dbl> <dbl>             <dbl>              <dbl>           <dbl>
     ## 1 (Inte…       50.0   1               0.301              0.216              1.39
-    ## 2 age           0.100 0.864           0.0401             0.0252             1.59
+    ## 2 age           0.100 0.894           0.0401             0.0252             1.59
     ## 3 motiv…        0.400 1               0.00927            0.00502            1.85
     ## 4 ses           0.250 1               0.0524             0.0205             2.55
-    ## 5 trt           1.19  0.936           0.381              0.262              1.45
+    ## 5 trt           1.19  0.964           0.381              0.262              1.45
     ## # ℹ 1 more variable: replications <dbl>
 
 ## Multilevel Propensity Scores

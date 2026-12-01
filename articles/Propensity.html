@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">simglm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Propensity Simulation for `simglm`</h1>
             
-            <h4 data-toc-skip class="date">2026-11-20</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/lebebr01/simglm/blob/main/vignettes/Propensity.Rmd" class="external-link"><code>vignettes/Propensity.Rmd</code></a></small>
       <div class="d-none name"><code>Propensity.Rmd</code></div>
@@ -2289,12 +2289,12 @@ final model.</p>
 <pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
 <span><span class="co">##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> (Inte…      50.0     1              0.150              0.204             0.736</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> age          0.096<span style="text-decoration: underline;">7</span>  0.95           0.024<span style="text-decoration: underline;">2</span>             0.024<span style="text-decoration: underline;">3</span>            0.993</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> motiv…       0.400   1              0.005<span style="text-decoration: underline;">18</span>            0.005<span style="text-decoration: underline;">02</span>           1.03 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span> prope…      <span style="color: #BB0000;">NA</span>      <span style="color: #BB0000;">NA</span>             <span style="color: #BB0000;">NA</span>                 <span style="color: #BB0000;">NA</span>                <span style="color: #BB0000;">NA</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span> ses          0.255   1              0.024<span style="text-decoration: underline;">6</span>             0.022<span style="text-decoration: underline;">9</span>            1.08 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">6</span> trt          1.28    1              0.187              0.258             0.727</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span> (Inte…      50.0        1           0.150              0.204             0.736</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span> age          0.096<span style="text-decoration: underline;">7</span>     1           0.024<span style="text-decoration: underline;">2</span>             0.024<span style="text-decoration: underline;">3</span>            0.993</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">3</span> motiv…       0.400      1           0.005<span style="text-decoration: underline;">18</span>            0.005<span style="text-decoration: underline;">02</span>           1.03 </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">4</span> prope…      <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>          <span style="color: #BB0000;">NA</span>                 <span style="color: #BB0000;">NA</span>                <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">5</span> ses          0.255      1           0.024<span style="text-decoration: underline;">6</span>             0.022<span style="text-decoration: underline;">9</span>            1.08 </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">6</span> trt          1.28       1           0.187              0.258             0.727</span></span>
 <span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: replications &lt;dbl&gt;</span></span></span></code></pre>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sim_arguments</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -2337,10 +2337,10 @@ final model.</p>
 <span><span class="co">##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span> (Inte…       50.0   1               0.307              0.216              1.42</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> age           0.101 0.88            0.042<span style="text-decoration: underline;">0</span>             0.025<span style="text-decoration: underline;">2</span>             1.66</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span> age           0.101 0.906           0.042<span style="text-decoration: underline;">0</span>             0.025<span style="text-decoration: underline;">2</span>             1.66</span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">3</span> motiv…        0.400 1               0.009<span style="text-decoration: underline;">75</span>            0.005<span style="text-decoration: underline;">02</span>            1.94</span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">4</span> ses           0.245 0.996           0.054<span style="text-decoration: underline;">4</span>             0.020<span style="text-decoration: underline;">5</span>             2.65</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span> trt           1.17  0.938           0.374              0.263              1.42</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">5</span> trt           1.17  0.962           0.374              0.263              1.42</span></span>
 <span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: replications &lt;dbl&gt;</span></span></span></code></pre>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sim_arguments</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -2383,10 +2383,10 @@ final model.</p>
 <span><span class="co">##   term   avg_estimate power param_estimate_sd avg_standard_error precision_ratio</span></span>
 <span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">1</span> (Inte…       50.0   1               0.301              0.216              1.39</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> age           0.100 0.864           0.040<span style="text-decoration: underline;">1</span>             0.025<span style="text-decoration: underline;">2</span>             1.59</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span> age           0.100 0.894           0.040<span style="text-decoration: underline;">1</span>             0.025<span style="text-decoration: underline;">2</span>             1.59</span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">3</span> motiv…        0.400 1               0.009<span style="text-decoration: underline;">27</span>            0.005<span style="text-decoration: underline;">02</span>            1.85</span></span>
 <span><span class="co">## <span style="color: #BCBCBC;">4</span> ses           0.250 1               0.052<span style="text-decoration: underline;">4</span>             0.020<span style="text-decoration: underline;">5</span>             2.55</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span> trt           1.19  0.936           0.381              0.262              1.45</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">5</span> trt           1.19  0.964           0.381              0.262              1.45</span></span>
 <span><span class="co">## <span style="color: #949494;"># ℹ 1 more variable: replications &lt;dbl&gt;</span></span></span></code></pre>
 </div>
 <div class="section level2">

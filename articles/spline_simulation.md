@@ -248,9 +248,9 @@ compute_statistics(
     ##   term            avg_estimate alt_power threshold power param_estimate_sd
     ##   <chr>                  <dbl>     <dbl>     <dbl> <dbl>             <dbl>
     ## 1 (Intercept)            0.348      NA       NA      0.1             0.671
-    ## 2 ns(x2, df = 4)1        0.437       0.5      0.5    0               0.617
-    ## 3 ns(x2, df = 4)1        0.437       0.4      0.75   0               0.617
-    ## 4 ns(x2, df = 4)2        0.162       0.2      0.5    0               0.694
+    ## 2 ns(x2, df = 4)1        0.437       0.5      0.5    0.1             0.617
+    ## 3 ns(x2, df = 4)1        0.437       0.4      0.75   0.1             0.617
+    ## 4 ns(x2, df = 4)2        0.162       0.2      0.5    0.1             0.694
     ## 5 ns(x2, df = 4)3       -0.901      NA       NA      0.1             1.61 
     ## 6 ns(x2, df = 4)4       -0.313      NA       NA      0.1             0.906
     ## 7 x1                     0.273       0.7      0.25   0.7             0.118

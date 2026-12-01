@@ -1,5 +1,47 @@
 context("simulate power")
 
+test_that('two-sided p-values agree with the matching test statistic', {
+  sim_args <- list(
+    sample_size = 100,
+    reg_weights = 1,
+    replications = 1,
+    power = list(alpha = 0.05, direction = 'two-tailed', dist = 'qnorm')
+  )
+  z <- qnorm(0.98)
+  coefs <- data.frame(term = 'x', estimate = z, std.error = 1, statistic = z)
+
+  with_p <- transform(coefs, p.value = 2 * pnorm(-abs(statistic)))
+  power_with_p <- compute_statistics(list(with_p), sim_args, precision = FALSE)
+  power_with_z <- compute_statistics(list(coefs), sim_args, precision = FALSE)
+
+  expect_equal(power_with_p$power, 1)
+  expect_equal(power_with_p$power, power_with_z$power)
+  expect_equal(power_with_z$crit_value_power, qnorm(0.975))
+})
+
+test_that('p-value cutoffs follow each coefficient alpha and tail direction', {
+  sim_args <- list(
+    sample_size = 100,
+    reg_weights = rep(1, 5),
+    replications = 1,
+    power = list(
+      alpha = c(0.05, 0.03, 0.05, 0.02, 0.03),
+      direction = c(rep('two-tailed', 3), 'lower', 'upper')
+    )
+  )
+  p_values <- c(0.05, 0.04, 0.06, 0.05, 0.05)
+  z <- qnorm(p_values / 2, lower.tail = FALSE)
+  z[4] <- -z[4]
+  coefs <- data.frame(
+    term = letters[1:5], estimate = z, std.error = 1, statistic = z,
+    p.value = p_values
+  )
+
+  results <- compute_statistics(list(coefs), sim_args, precision = FALSE)
+
+  expect_equal(results$power[match(coefs$term, results$term)], c(1, 0, 0, 0, 1))
+})
+
 test_that('compute_statistics dimensions', {
   set.seed(321)
 

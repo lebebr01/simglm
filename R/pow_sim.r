@@ -632,6 +632,8 @@ compute_power <- function(data, power_args) {
             alpha = power_args[['alpha']]
           )
       } else {
+        # parse_power() stores a per-tail alpha for the critical value.
+        power_args[['alpha']] <- power_args[['alpha']] * power_args[['number_tails']]
         data |>
           mutate(
             reject = ifelse(p.value <= power_args[['alpha']], 1, 0),

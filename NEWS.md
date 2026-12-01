@@ -1,3 +1,10 @@
+# simglm 1.0.1
+
+* Added `balance_by` for equal treatment allocation within each block in nested
+  simulations (#116).
+* Fixed `compute_statistics()` to compare two-sided p-values against the
+  configured alpha (#117).
+
 # simglm 1.0.0
 
 This major release accompanies the publication of the `simglm` book. It

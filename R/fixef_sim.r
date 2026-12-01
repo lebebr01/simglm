@@ -345,6 +345,72 @@ sim_variable <- function(
   )
 }
 
+simulate_blocked_factor <- function(args, data, id_vars, term) {
+  balance_by <- args[['balance_by']]
+  var_level <- args[['var_level']] %||% 1L
+  levels <- args[['levels']]
+
+  if (!identical(args[['var_type']], 'factor') || !isTRUE(args[['force_equal']])) {
+    stop("`balance_by` requires a factor with `force_equal = TRUE` for '", term, "'.")
+  }
+  if (!isTRUE(args[['replace']] %||% TRUE)) {
+    stop("`balance_by` is incompatible with `replace = FALSE` for '", term, "'.")
+  }
+  if (length(levels) < 2L || anyNA(levels) || anyDuplicated(levels)) {
+    stop(
+      "`balance_by` requires at least two distinct, non-missing levels for '",
+      term, "'."
+    )
+  }
+  if (!is.character(balance_by) || length(balance_by) != 1L ||
+      is.na(balance_by) || !balance_by %in% id_vars) {
+    stop("`balance_by` must name a nested grouping variable for '", term, "'.")
+  }
+
+  block_index <- match(balance_by, id_vars)
+  if (!is.numeric(var_level) || length(var_level) != 1L ||
+      !var_level %in% seq_len(block_index)) {
+    stop("`balance_by` must be above the assignment level (`var_level`) for '", term, "'.")
+  }
+
+  block_cols <- id_vars[seq.int(block_index, length(id_vars))]
+  unit_col <- if (var_level > 1L) id_vars[[var_level - 1L]]
+  id_cols <- c(block_cols, unit_col)
+  if (!all(id_cols %in% names(data)) || anyNA(data[id_cols])) {
+    stop("`balance_by` requires complete grouping IDs for '", term, "'.")
+  }
+
+  blocks <- dplyr::group_rows(
+    dplyr::group_by(data, !!!rlang::syms(block_cols), .drop = TRUE)
+  )
+  assignment <- integer(nrow(data))
+  for (rows in blocks) {
+    if (is.null(unit_col)) {
+      unit <- seq_along(rows)
+    } else {
+      unit_ids <- data[[unit_col]][rows]
+      unit <- match(unit_ids, unique(unit_ids))
+    }
+
+    n_units <- max(unit)
+    if (n_units %% length(levels) != 0L) {
+      block <- vapply(block_cols, function(column) {
+        paste(column, data[[column]][rows[1L]], sep = ' = ')
+      }, character(1))
+      stop(
+        "Cannot balance '", term, "' in block (", paste(block, collapse = ', '),
+        '): ', n_units, ' assignment units are not divisible by ',
+        length(levels), ' factor levels.'
+      )
+    }
+
+    labels <- rep(seq_along(levels), each = n_units / length(levels))
+    assignment[rows] <- labels[sample.int(n_units)][unit]
+  }
+
+  factor(levels[assignment], levels = levels)
+}
+
 #' Tidy fixed effect formula simulation
 #'
 #' This function simulates the fixed portion of the model using a formula syntax.
@@ -364,18 +430,18 @@ sim_variable <- function(
 #'
 #' @export
 simulate_fixed <- function(data, sim_args, ...) {
-  if (is.null(parse_formula(sim_args)[['fixed']])) {
-    list_formula <- parse_formula(sim_args)
-    fixed_list <- lapply(seq_along(list_formula), function(xx) {
-      as.character(list_formula[[xx]][['fixed']])
+  parsed_formula <- parse_formula(sim_args)
+  if (is.null(parsed_formula[['fixed']])) {
+    fixed_list <- lapply(seq_along(parsed_formula), function(xx) {
+      as.character(parsed_formula[[xx]][['fixed']])
     })
     if (comp_list(fixed_list)) {
-      fixed_formula <- list_formula[[1]][['fixed']]
+      fixed_formula <- parsed_formula[[1]][['fixed']]
     } else {
       NULL
     }
   } else {
-    fixed_formula <- parse_formula(sim_args)[['fixed']]
+    fixed_formula <- parsed_formula[['fixed']]
   }
 
   fixed_vars <- attr(terms(fixed_formula), "term.labels")
@@ -398,33 +464,36 @@ simulate_fixed <- function(data, sim_args, ...) {
     prop_formula <- parse_formula(sim_args[['propensity']])
   }
 
+  fixed_args <- sim_args[['fixed']]
+  blocked <- vapply(fixed_args, function(args) {
+    !is.null(args[['balance_by']])
+  }, logical(1))
+  if (is.null(data) || any(blocked)) {
+    random_formula <- parse_randomeffect(parsed_formula[['randomeffect']])
+    id_vars <- random_formula[['cluster_id_vars']]
+    multiple_member <- parse_multiplemember(sim_args, random_formula)
+    id_vars <- id_vars[id_vars %ni% multiple_member[['multiple_member_idvars']]]
+  }
+
   if (is.null(data)) {
     n <- sample_sizes(sim_args[['sample_size']])
-    id_vars <- parse_randomeffect(parse_formula(sim_args)[['randomeffect']])[[
-      'cluster_id_vars'
-    ]]
-    multiple_member <- parse_multiplemember(
-      sim_args,
-      parse_randomeffect(parse_formula(sim_args)[['randomeffect']])
-    )
-
-    id_vars <- id_vars[id_vars %ni% multiple_member[['multiple_member_idvars']]]
     ids <- create_ids(n, c('level1_id', id_vars))
-    Xmat <- do.call(
-      "cbind.data.frame",
-      lapply(seq_along(sim_args[['fixed']]), function(ii) {
-        purrr::exec(sim_variable, !!!sim_args[['fixed']][[ii]], n = n)
-      })
-    )
-  } else {
+  } else if (any(!blocked)) {
     n <- compute_samplesize(data, sim_args)
-    Xmat <- do.call(
-      "cbind.data.frame",
-      lapply(seq_along(sim_args[['fixed']]), function(ii) {
-        purrr::exec(sim_variable, !!!sim_args[['fixed']][[ii]], n = n)
-      })
-    )
   }
+  Xmat <- do.call(
+    "cbind.data.frame",
+    lapply(seq_along(fixed_args), function(ii) {
+      if (blocked[[ii]]) {
+        simulate_blocked_factor(
+          fixed_args[[ii]], data %||% ids, id_vars, names(fixed_args)[ii]
+        )
+      } else {
+        purrr::exec(sim_variable, !!!fixed_args[[ii]], n = n)
+      }
+    })
+  )
+
   if (!is.null(sim_args[['knot']])) {
     num_knot_vars <- length(sim_args[['knot']])
 

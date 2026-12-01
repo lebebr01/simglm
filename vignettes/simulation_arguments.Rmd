@@ -229,6 +229,33 @@ balanced_data <- simulate_fixed(data = NULL, sim_arguments)
 dplyr::count(balanced_data, treat) # equal number of control and treatment observations
 ```
 
+### Randomize treatments within blocks
+
+Use `balance_by` with `force_equal = TRUE` to assign equal numbers of units to each treatment separately within a grouping variable from the formula. In this field trial, three fields contain 6, 9, and 12 plots. Within each field, the plots are randomly assigned to a control or one of two fertilizer blends. Each treatment gets two plots in the first field, three in the second, and four in the third.
+
+```{r balance-within-field}
+set.seed(1)
+
+sim_arguments <- list(
+  formula = yield ~ fertilizer + (1 | field),
+  fixed = list(fertilizer = list(
+    var_type = 'factor',
+    levels = c('Control', 'Blend A', 'Blend B'),
+    force_equal = TRUE,
+    balance_by = 'field'
+  )),
+  reg_weights = c(40, 4, 7),
+  randomeffect = list(field_shift = list(variance = 5^2, var_level = 2)),
+  error = list(variance = 3^2, dist = 'rnorm'),
+  sample_size = list(level1 = c(6, 9, 12), level2 = 3)
+)
+
+blocked_data <- simglm(sim_arguments)
+with(blocked_data, table(field, fertilizer))
+```
+
+The default `var_level = 1` assigns treatments to individual observations. With repeated measurements per plot, use a three-level formula with `(1 | plot) + (1 | field)` and set `var_level = 2` for `fertilizer`. Each plot then receives a single treatment for all its measurements. Every block must contain a number of assignment units divisible by the number of treatment levels. The blocked assignment uses equal counts regardless of `prob` and requires the default `replace = TRUE`.
+
 ## Knot Variables 
 
 Knot variables are defined as those that are a prominent point based on a specific spot of another variable. A common example of these types of variables would occur in interrupted time series data, where there is a place in time where the treatment is given after a series of baselines. The place where the treatment is given is the knot location.

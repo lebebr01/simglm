@@ -79,7 +79,7 @@ Currently supports the following features:
 
 [![Alternative power hex logo showing simulated estimates beyond an
 effect
-threshold](reference/figures/simglm-hex-alternative-power.png)](https://simglm.brandonlebeau.org/articles/alternative_power.html)
+threshold](articles/figures/simglm-hex-alternative-power.png)](https://simglm.brandonlebeau.org/articles/alternative_power.html)
 
 The alternative power framework estimates the proportion of simulated
 coefficient estimates that meet a chosen effect threshold. Set

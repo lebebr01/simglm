@@ -7,9 +7,7 @@ threshold](figures/simglm-hex-alternative-power.png)
 ## Power defined by an effect threshold
 
 The alternative power framework summarizes how often simulated
-coefficient estimates meet a chosen effect threshold. Its logo
-represents the distribution of estimates across replications, with a
-highlighted tail beyond a threshold.
+coefficient estimates meet a chosen effect threshold.
 
 For a nonnegative threshold, `simglm` computes the proportion of
 estimates greater than or equal to that threshold. For a negative

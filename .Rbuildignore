@@ -12,4 +12,5 @@ README.Rmd
 ^\.github$
 ^_pkgdown\.yml$
 ^pkgdown$
-^man/figures/.*-prompt\.txt$
+^logo\.png$
+^vignettes/figures/simglm-hex-alternative-power\.png$

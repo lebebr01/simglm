@@ -1,0 +1,11 @@
+citation(auto = meta)
+
+bibentry(
+  bibtype = "Book",
+  key = "LeBeau2027",
+  title = "Simulation and Power Analysis Using {R}",
+  author = person("Brandon", "LeBeau"),
+  publisher = "Chapman & Hall/CRC",
+  year = "2027",
+  doi = "10.1201/9781003177876"
+)

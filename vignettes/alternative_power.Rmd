@@ -13,14 +13,15 @@ library(simglm)
 ```
 
 ```{r framework-logo, echo=FALSE, out.width="160px", fig.align="right", fig.alt="Alternative power hex logo: a distribution of simulated estimates with a highlighted tail beyond an effect threshold"}
-knitr::include_graphics("figures/simglm-hex-alternative-power.png")
+if (identical(Sys.getenv("IN_PKGDOWN"), "true")) {
+  knitr::include_graphics("figures/simglm-hex-alternative-power.png")
+}
 ```
 
 ## Power defined by an effect threshold
 
 The alternative power framework summarizes how often simulated coefficient
-estimates meet a chosen effect threshold. Its logo represents the distribution
-of estimates across replications, with a highlighted tail beyond a threshold.
+estimates meet a chosen effect threshold.
 
 For a nonnegative threshold, `simglm` computes the proportion of estimates greater
 than or equal to that threshold. For a negative threshold, it computes the

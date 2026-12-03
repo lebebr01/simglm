@@ -69,7 +69,8 @@ sim_arguments <- list(
 )
 simulate_fixed(data = NULL, sim_args = sim_arguments) |>
     simulate_error(sim_args = sim_arguments) |>
-    generate_response(sim_arguments)
+    generate_response(sim_arguments) |>
+    head()
 ```
 
 
@@ -328,7 +329,8 @@ sim_arguments <- list(
 simulate_fixed(data = NULL, sim_args = sim_arguments) |>
     simulate_error(sim_args = sim_arguments) |>
     simulate_randomeffect(sim_args = sim_arguments) |>
-    generate_response(sim_arguments)
+    generate_response(sim_arguments) |>
+    head()
 ```
 
 ### Multilevel propensity scores - level 2 treatment
@@ -364,7 +366,8 @@ sim_arguments <- list(
 simulate_fixed(data = NULL, sim_args = sim_arguments) |>
     simulate_error(sim_args = sim_arguments) |>
     simulate_randomeffect(sim_args = sim_arguments) |>
-    generate_response(sim_arguments)
+    generate_response(sim_arguments) |>
+    head()
 ```
 
 ```{r}
@@ -400,7 +403,8 @@ sim_arguments <- list(
 simulate_fixed(data = NULL, sim_args = sim_arguments) |>
     simulate_error(sim_args = sim_arguments) |>
     simulate_randomeffect(sim_args = sim_arguments) |>
-    generate_response(sim_arguments)
+    generate_response(sim_arguments) |>
+    head()
 ```
 
 
@@ -437,5 +441,6 @@ sim_arguments <- list(
 simulate_fixed(data = NULL, sim_args = sim_arguments) |>
     simulate_error(sim_args = sim_arguments) |>
     simulate_randomeffect(sim_args = sim_arguments) |>
-    generate_response(sim_arguments)
+    generate_response(sim_arguments) |>
+    head()
 ```

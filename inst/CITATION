@@ -1,4 +1,13 @@
-citation(auto = meta)
+bibentry(
+  bibtype = "Manual",
+  key = "simglm",
+  title = paste0("{simglm}: ", meta$Title),
+  author = person("Brandon", "LeBeau"),
+  year = citation(auto = meta)$year,
+  note = paste("R package version", meta$Version),
+  url = "https://simglm.brandonlebeau.org/",
+  doi = "10.32614/CRAN.package.simglm"
+)
 
 bibentry(
   bibtype = "Book",
